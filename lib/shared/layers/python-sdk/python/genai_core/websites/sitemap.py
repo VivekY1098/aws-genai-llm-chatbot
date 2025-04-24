@@ -1,8 +1,8 @@
 import tempfile
-import requests
 import defusedxml.ElementTree as ET
 import gzip
 import os
+from security import safe_requests
 
 
 def decompress_gzip_data(response):
@@ -19,7 +19,7 @@ def decompress_gzip_data(response):
 def extract_urls_from_sitemap(sitemap_url: str):
     urls = []
     try:
-        response = requests.get(sitemap_url, timeout=15)  # seconds
+        response = safe_requests.get(sitemap_url, timeout=15)  # seconds
         if response.status_code != 200:
             print(f"Error while fetching sitemap data: {sitemap_url}")
             return []

@@ -2,7 +2,6 @@ import re
 import os
 import uuid
 import boto3
-import requests
 import genai_core.chunks
 import genai_core.documents
 import pdfplumber
@@ -10,6 +9,7 @@ import io
 from typing import List
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse
+from security import safe_requests
 
 
 PROCESSING_BUCKET_NAME = os.environ["PROCESSING_BUCKET_NAME"]
@@ -114,7 +114,7 @@ def parse_url(url: str, content_types_supported: list):
     root_url_parse = urlparse(url)
     base_url = f"{root_url_parse.scheme}://{root_url_parse.netloc}"
 
-    response = requests.get(url, headers=headers, timeout=20)
+    response = safe_requests.get(url, headers=headers, timeout=20)
     content_type = response.headers["Content-Type"]
     links = []
 
