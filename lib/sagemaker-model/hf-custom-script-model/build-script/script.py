@@ -64,7 +64,7 @@ print(f"Compressing the model folder: {out_folder}")
 command = "tar -cf model.tar.gz --use-compress-program=pigz *"
 print(f"Running command: {command}")
 subprocess.run(
-    command, shell=True, check=True
+    command, shell=False, check=True
 )  # nosec B602 Command is not user provided
 print(f"Model folder compressed: {out_folder}")
 print(f"Moving back to: {current_folder}")
