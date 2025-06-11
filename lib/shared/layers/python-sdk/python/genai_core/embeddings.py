@@ -1,7 +1,6 @@
 import os
 import json
 import time
-import random
 from aws_lambda_powertools import Logger
 import botocore
 import numpy as np
@@ -9,6 +8,7 @@ from genai_core.types import EmbeddingsModel, CommonError, Provider, Task
 import genai_core.clients
 import genai_core.parameters
 from typing import List, Optional
+import secrets
 
 SAGEMAKER_RAG_MODELS_ENDPOINT = os.environ.get("SAGEMAKER_RAG_MODELS_ENDPOINT")
 logger = Logger()
@@ -149,8 +149,7 @@ def _generate_embeddings_sagemaker(model: EmbeddingsModel, input: List[str]):
             ):
                 logger.info(f"Attempt {attempt + 1} failed with a 500 error.")
                 time.sleep(
-                    random.uniform(
-                        0.3, 1.5
+                    secrets.SystemRandom().uniform(0.3, 1.5
                     )  # nosec B311 Random value not used for cyptographic purposes
                 )
                 continue

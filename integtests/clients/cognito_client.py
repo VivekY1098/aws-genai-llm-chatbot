@@ -1,9 +1,9 @@
 import boto3
 import string
-import random
 
 
 from pydantic import BaseModel
+import secrets
 
 
 class Credentials(BaseModel):
@@ -78,10 +78,9 @@ class CognitoClient:
 
     def get_password(self):
         return "".join(
-            random.choices(  # NOSONAR Only used for testing. Temporary password
-                string.ascii_uppercase, k=10
+            secrets.SystemRandom().choices(string.ascii_uppercase, k=10
             )
-            + random.choices(string.ascii_lowercase, k=10)  # NOSONAR
-            + random.choices(string.digits, k=5)  # NOSONAR
-            + random.choices(string.punctuation, k=3)  # NOSONAR
+            + secrets.SystemRandom().choices(string.ascii_lowercase, k=10)  # NOSONAR
+            + secrets.SystemRandom().choices(string.digits, k=5)  # NOSONAR
+            + secrets.SystemRandom().choices(string.punctuation, k=3)  # NOSONAR
         )
