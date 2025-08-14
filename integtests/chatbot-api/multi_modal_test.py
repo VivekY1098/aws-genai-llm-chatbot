@@ -86,7 +86,7 @@ def upload_file(client, key: str, data: bytes):
     pairs = [pair.strip() for pair in cleaned_fields.split(",")]
     fields_dict = dict(pair.split("=", 1) for pair in pairs)
     files = {"file": data}
-    response = requests.post(result.get("url"), data=fields_dict, files=files)
+    response = requests.post(result.get("url"), data=fields_dict, files=files, timeout=60)
     assert response.status_code == 204
 
 
