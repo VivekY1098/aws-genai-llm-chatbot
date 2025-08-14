@@ -63,7 +63,7 @@ def test_add_file(client: AppSyncClient):
     pairs = [pair.strip() for pair in cleaned_fields.split(",")]
     fields_dict = dict(pair.split("=", 1) for pair in pairs)
     files = {"file": b"The Integ Test flower is yellow."}
-    response = requests.post(result.get("url"), data=fields_dict, files=files)
+    response = requests.post(result.get("url"), data=fields_dict, files=files, timeout=60)
     assert response.status_code == 204
 
     # Document is added to kendra following a S3 Event processed by a lambda
